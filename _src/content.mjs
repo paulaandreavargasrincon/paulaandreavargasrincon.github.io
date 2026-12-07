@@ -4,7 +4,7 @@
 // =============================================================
 
 export const site = {
-  url: 'https://REEMPLAZAR.github.io/', // ← se actualiza al publicar en GitHub Pages
+  url: 'https://paulaandreavargasrincon.github.io/',
   name: 'Paula Vargas Rincón',
   email: 'paulavargas2004.20@gmail.com',
   linkedin: '', // ← pegar la URL de LinkedIn cuando exista (si está vacío, no se muestra)
