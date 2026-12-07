@@ -32,6 +32,8 @@ const head = ({ title, desc, base, path, image = 'assets/og.jpg', extra = '' }) 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qUZuSTcTsQufd3WelEuR+ijPvcAGvYZR9VqzkD5TH/0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${title}</title>
 <meta name="description" content="${attr(desc)}">
 <meta name="author" content="${site.name}">
@@ -117,6 +119,7 @@ const personLd = () => `<script type="application/ld+json">${JSON.stringify({
   jobTitle: 'Fashion Business Strategist',
   email: `mailto:${site.email}`,
   url: site.url,
+  image: `${site.url}assets/img/paula-retrato.webp`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Sergio Arboleda' },
   knowsLanguage: ['es', 'en'],
@@ -243,6 +246,10 @@ ${header(base, true)}
           <span class="xp-feature__badge label reveal"><i></i><span${en(hershey.badge)}>${hershey.badge.es}</span></span>
           <h3 class="xp-feature__name reveal" style="margin-top:28px">Hershey<em>park</em></h3>
           <p class="xp-feature__role reveal" style="margin-top:14px">${hershey.role.es}</p>
+          <div class="xp-photos">
+            <figure class="reveal">${await img('paula-chicago', 'Paula en Chicago, Estados Unidos', { sizes: '(min-width:1024px) 18vw, 45vw' })}<figcaption class="label">Chicago, IL</figcaption></figure>
+            <figure class="reveal" style="--d:.12s">${await img('paula-washington', 'Paula en Washington D. C., Estados Unidos', { sizes: '(min-width:1024px) 18vw, 45vw' })}<figcaption class="label">Washington, D.C.</figcaption></figure>
+          </div>
         </div>
         <div class="reveal">
           <ul class="bullets">${hershey.bullets.map((b) => T('li', b)).join('')}</ul>
@@ -281,6 +288,9 @@ ${header(base, true)}
         </dl>
       </div>
       <aside class="about__aside reveal">
+        <figure class="portrait clip">
+          ${await img('paula-retrato', 'Retrato de Paula Vargas Rincón', { sizes: '(min-width:1024px) 34vw, 100vw' })}
+        </figure>
         <div class="about__card">
           ${T('h3', about.card.title, 'h3')}
           <ul class="bullets">${about.card.items.map((b) => T('li', b)).join('')}</ul>
@@ -311,7 +321,7 @@ ${header(base, true)}
         <div class="reveal">
           <div class="contact__links">
             <a class="btn btn--solid" href="${site.cv}" download><span${en({ es: 'Descargar CV (PDF)', en: 'Download CV (PDF)' })}>Descargar CV (PDF)</span><span class="arrow" aria-hidden="true">↓</span></a>
-            ${socials().map((s) => `<a class="btn" href="${s.href}" target="_blank" rel="noopener">${s.label}<span class="arrow arrow--ne" aria-hidden="true">↗</span></a>`).join('\n            ')}
+            ${socials().map((s) => `<a class="btn" href="${s.href}" target="_blank" rel="noopener noreferrer">${s.label}<span class="arrow arrow--ne" aria-hidden="true">↗</span></a>`).join('\n            ')}
           </div>
         </div>
       </div>
@@ -433,7 +443,7 @@ ${header(base)}
     <div class="gallery">
       ${gallery}
     </div>
-    ${p.links.length ? `<div class="ext reveal">${p.links.map((l) => `<a class="btn btn--solid" href="${l.href}" target="_blank" rel="noopener"><span${en(l.label)}>${l.label.es}</span><span class="arrow arrow--ne" aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
+    ${p.links.length ? `<div class="ext reveal">${p.links.map((l) => `<a class="btn btn--solid" href="${l.href}" target="_blank" rel="noopener noreferrer"><span${en(l.label)}>${l.label.es}</span><span class="arrow arrow--ne" aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
   </section>
 
   <a class="next" href="${next.slug}.html">

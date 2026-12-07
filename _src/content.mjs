@@ -7,9 +7,9 @@ export const site = {
   url: 'https://paulaandreavargasrincon.github.io/',
   name: 'Paula Vargas Rincón',
   email: 'paulavargas2004.20@gmail.com',
-  linkedin: '', // ← pegar la URL de LinkedIn cuando exista (si está vacío, no se muestra)
+  linkedin: 'https://www.linkedin.com/in/paula-andrea-vargas-rinc%C3%B3n-4ab281258', // si está vacío, no se muestra
   instagram: 'https://www.instagram.com/nailscarebypaula/',
-  tiktok: '', // ← pegar la URL de TikTok de NailsCareByPaula
+  tiktok: 'https://www.tiktok.com/@paulavargas_20',
   github: '', // ← opcional
   cv: 'cv/Paula-Vargas-Rincon-CV.pdf',
 };

@@ -348,6 +348,11 @@ a:hover .arrow--ne, button:hover .arrow--ne { transform: translate(3px, -3px); }
 .xp-feature__name { font-family: var(--serif); font-size: clamp(3.4rem, 10vw, 9rem); line-height: .9; letter-spacing: -0.04em; font-weight: 400; }
 .xp-feature__name em { color: #d9a3ae; }
 .xp-feature__role { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.xp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(28px, 4vw, 44px); max-width: 460px; }
+.xp-photos figure { margin: 0; }
+.xp-photos figure:nth-child(2) { margin-top: 36px; }
+.xp-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.9); }
+.xp-photos figcaption { margin-top: 10px; color: rgb(247 243 238 / .62); }
 .xp-feature__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; border-top: 1px solid rgb(247 243 238 / .16); padding-top: 18px; }
 .xp-feature__facts dd { font-family: var(--serif); font-size: 1.25rem; margin-top: 4px; }
 .bullets li { position: relative; padding-left: 26px; }
@@ -371,6 +376,9 @@ a:hover .arrow--ne, button:hover .arrow--ne { transform: translate(3px, -3px); }
 .facts { border-top: 1px solid var(--ink); }
 .facts div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .facts dd { font-family: var(--serif); font-size: 1.1rem; line-height: 1.35; }
+.portrait { margin: 0 0 clamp(20px, 2.4vw, 28px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--blush); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.94) contrast(1.02); transition: transform 1.2s var(--ease, cubic-bezier(.2,.7,.2,1)); }
+.portrait:hover img { transform: scale(1.025); }
 .about__card { background: var(--blush); padding: clamp(28px, 4vw, 48px); position: relative; overflow: hidden; }
 .about__card .h3 { margin-bottom: 18px; }
 .about__mono { position: absolute; right: .12em; bottom: -0.12em; font-family: var(--serif); font-style: italic; font-size: clamp(9rem, 18vw, 16rem); line-height: 1; color: rgb(122 62 76 / .12); pointer-events: none; }
