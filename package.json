@@ -1,0 +1,19 @@
+{
+  "name": "paula-vargas-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node _src/images.mjs",
+    "build": "node _src/build.mjs",
+    "serve": "npx --yes serve -l 4173 ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.0.0",
+    "@fontsource/hanken-grotesk": "^5.0.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "sharp": "^0.34.0"
+  }
+}
